@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="CpBt5R2kuk-L6P2CiOqATQ" Reference="pZZHjB7dAkWW_G8uGG1X7g/oRFQH-sxd06A8kTjipRx_g" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="rpachallenge.com" CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" DesignTimeRectangle="1029, 507, 378, 57" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='TVeqw' matching:id='fuzzy' fuzzylevel:id='0.0' tag='INPUT' aaname='' /&gt;" Guid="e4aa5476-f25d-4c92-8616-b0ca0be273f7" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Complete">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" DesignTimeRectangle="1029, 483, 111, 21" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Phone Number' tag='LABEL' type='' innertext='Phone Number' check:innerText='Phone Number' /&gt;" Guid="7618e335-1a7d-4684-88ce-6272dd929fca" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="0ddd8f0c8354b295f1f030eccf2a6b91.jpg" xmlns="">0dVVYtEdMEUCVgLjT0_Sz_A</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">TypeInto</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

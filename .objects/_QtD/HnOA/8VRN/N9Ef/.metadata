@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Address",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "N9Ef721nKUq8Cmmog2BFMQ",
+  "Reference": "pZZHjB7dAkWW_G8uGG1X7g/N9Ef721nKUq8Cmmog2BFMQ",
+  "ParentRef": "pZZHjB7dAkWW_G8uGG1X7g/8VRNz7SBe0-bERB686qAiQ",
+  "Created": "2026-04-09T16:36:14.5950711Z",
+  "Updated": "2026-04-09T16:36:14.5950711Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.1.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Plain Text",
+  "Type": "Element",
+  "Id": "uuq3PaMBpUa7knGR_UUtRA",
+  "Reference": "pZZHjB7dAkWW_G8uGG1X7g/uuq3PaMBpUa7knGR_UUtRA",
+  "ParentRef": "pZZHjB7dAkWW_G8uGG1X7g/oiIm-duVSEKv8v8x0srmkw",
+  "Created": "2026-04-10T10:52:07.4322579Z",
+  "Updated": "2026-04-10T10:52:07.4322579Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.1.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

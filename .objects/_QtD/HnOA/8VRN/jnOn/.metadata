@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Submit",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "jnOnC0NSXUmJaw9frKQHHw",
+  "Reference": "pZZHjB7dAkWW_G8uGG1X7g/jnOnC0NSXUmJaw9frKQHHw",
+  "ParentRef": "pZZHjB7dAkWW_G8uGG1X7g/8VRNz7SBe0-bERB686qAiQ",
+  "Created": "2026-04-09T16:40:45.9904915Z",
+  "Updated": "2026-04-09T16:40:45.9904915Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.1.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

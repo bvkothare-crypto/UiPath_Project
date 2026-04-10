@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="6yRgZeUk2kWCNBtOPdb8Bg" Reference="pZZHjB7dAkWW_G8uGG1X7g/9RA-HZUqnkm4yaeHIyjzhQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="rpachallenge.com" CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" DesignTimeRectangle="1029, 286, 378, 58" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='paSIm' matching:id='fuzzy' fuzzylevel:id='0.0' tag='INPUT' aaname='' /&gt;" Guid="1bef5658-f2fd-4bee-b01e-1b83956f0f7e" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Complete">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" DesignTimeRectangle="1029, 262, 79, 21" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Last Name' tag='LABEL' /&gt;" Guid="7a9e5a33-f8f0-4dae-a53f-ec68427ac4ec" SearchSteps="Selector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="5aabacee513151266abe376eef3adfda.jpg" xmlns="">0OOwQ7aQxQkWTyg52r0hQ6Q</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">TypeInto</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

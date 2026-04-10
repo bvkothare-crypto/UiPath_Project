@@ -1,0 +1,547 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dt_Report" Type="InOutArgument(sd:DataTable)" />
+    <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>818.4,454.4</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Windows.Forms</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="80">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="943.6,6353.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="518.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
+    <ui:Comment DisplayName="Comment (placeholder)" sap:VirtualizedContainerService.HintSize="518.4,88" sap2010:WorkflowViewState.IdRef="Comment_1" Text="//  Invoke steps of the process" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="518.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Fatal" Message="[&quot;In Process state&quot;]" />
+    <Sequence sap:VirtualizedContainerService.HintSize="518.4,5816" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="qrPath" />
+        <Variable x:TypeArguments="x:String" Name="emailID" />
+        <Variable x:TypeArguments="x:String" Name="lastName" />
+        <Variable x:TypeArguments="x:String" Name="firstName" />
+        <Variable x:TypeArguments="x:String" Name="salary" />
+        <Variable x:TypeArguments="x:String" Name="empName" />
+        <Variable x:TypeArguments="x:String" Name="empID" />
+        <Variable x:TypeArguments="x:String" Name="qrText" />
+        <Variable x:TypeArguments="x:String" Name="latestFile" />
+        <Variable x:TypeArguments="s:String[]" Name="files" />
+        <Variable x:TypeArguments="x:String" Name="downloadFolder" />
+        <Variable x:TypeArguments="x:String" Name="fileName" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="484.8,304.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+        <ui:MultipleAssign.AssignOperations>
+          <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[empID]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("EmployeeID").ToString]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[empName]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Name").ToString]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[salary]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Salary").ToString]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[firstName]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[empName.Split(" "c)(0)]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[lastName]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[empName.Split(" "c)(1)]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[emailID]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">[firstName + "." + lastName + "@corp.net"]</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+          </scg:List>
+        </ui:MultipleAssign.AssignOperations>
+      </ui:MultipleAssign>
+      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Entering the Details - RPA Challenge" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484.8,2482.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="Simulate" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="005c2e49-7759-4360-9680-be1d59bce46e" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,2280" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Start'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="005c2e49-7759-4360-9680-be1d59bce46e" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rpachallenge.com" CVScreenId="1e726387-fcb7-4fe8-88f5-bd411a50805b" ContentHash="GhbLYYFZDkyQOE9icW-dXw" DesignTimeRectangle="23, 938, 447, 68" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' /&gt;" Guid="92dc9814-df23-4ae2-83bd-c6008abfe11d" InformativeScreenshot="362fa86d8ab3cb2e63c98fa2810ec4cd.jpg" Reference="pZZHjB7dAkWW_G8uGG1X7g/eXTRROLIu0W0MDUTtwQPfg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="[UiPath.UIAutomationNext.Enums.NClickMode.Single]" ClipboardMode="Never" DisplayName="Type Into 'First Name'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" ScopeIdentifier="005c2e49-7759-4360-9680-be1d59bce46e" Text="[firstName]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rpachallenge.com" CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" ContentHash="HfXRxgRriU-gscTA1Fb5uA" DesignTimeRectangle="623, 507, 378, 57" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='zuhjH' matching:id='fuzzy' fuzzylevel:id='0.0' tag='INPUT' aaname='' /&gt;" Guid="3ffba33e-0787-4512-bf31-706bc6434010" InformativeScreenshot="6e94c8470afb19748f7d298f5221a0a9.jpg" IsResponsive="True" Reference="pZZHjB7dAkWW_G8uGG1X7g/TC9jKnsQxkW8iLdA8UG2wQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" DesignTimeRectangle="623, 483, 80, 21" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='First Name' tag='LABEL' type='' innertext='First Name' check:innerText='First Name' /&gt;" Guid="6c9c0a60-ff80-44f6-88a7-6a81dd9d6113" SearchSteps="FuzzySelector" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Last Name'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="HardwareEvents" ScopeIdentifier="005c2e49-7759-4360-9680-be1d59bce46e" Text="[lastName]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rpachallenge.com" CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" ContentHash="6yRgZeUk2kWCNBtOPdb8Bg" DesignTimeRectangle="1029, 286, 378, 58" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='paSIm' matching:id='fuzzy' fuzzylevel:id='0.0' tag='INPUT' aaname='' /&gt;" Guid="1bef5658-f2fd-4bee-b01e-1b83956f0f7e" InformativeScreenshot="5aabacee513151266abe376eef3adfda.jpg" IsResponsive="True" Reference="pZZHjB7dAkWW_G8uGG1X7g/9RA-HZUqnkm4yaeHIyjzhQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Complete">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" DesignTimeRectangle="1029, 262, 79, 21" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Last Name' tag='LABEL' /&gt;" Guid="7a9e5a33-f8f0-4dae-a53f-ec68427ac4ec" SearchSteps="Selector" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Email'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="HardwareEvents" ScopeIdentifier="005c2e49-7759-4360-9680-be1d59bce46e" Text="[emailID]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rpachallenge.com" CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" ContentHash="TDx__MXiNEWuqvHxD4P-rQ" DesignTimeRectangle="623, 397, 378, 57" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='' aaname='' /&gt;" Guid="cb16a226-9c19-4f71-a88e-ea037a78a69b" InformativeScreenshot="9a3380b78c2da71d6a1e6576834a0d5a.jpg" IsResponsive="True" Reference="pZZHjB7dAkWW_G8uGG1X7g/jvSFqsunZEmhDlvurD9IXQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Complete">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" DesignTimeRectangle="623, 373, 41, 21" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Email' tag='LABEL' type='' innertext='Email' check:innerText='Email' /&gt;" Guid="83e0fef2-ab7c-4688-847c-1d85eb84fd1e" SearchSteps="FuzzySelector" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Phone Number'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="HardwareEvents" ScopeIdentifier="005c2e49-7759-4360-9680-be1d59bce46e" Text="[empID]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rpachallenge.com" CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" ContentHash="CpBt5R2kuk-L6P2CiOqATQ" DesignTimeRectangle="1029, 507, 378, 57" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='TVeqw' matching:id='fuzzy' fuzzylevel:id='0.0' tag='INPUT' aaname='' /&gt;" Guid="e4aa5476-f25d-4c92-8616-b0ca0be273f7" InformativeScreenshot="0ddd8f0c8354b295f1f030eccf2a6b91.jpg" IsResponsive="True" Reference="pZZHjB7dAkWW_G8uGG1X7g/oRFQH-sxd06A8kTjipRx_g" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Complete">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" DesignTimeRectangle="1029, 483, 111, 21" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Phone Number' tag='LABEL' type='' innertext='Phone Number' check:innerText='Phone Number' /&gt;" Guid="7618e335-1a7d-4684-88ce-6272dd929fca" SearchSteps="FuzzySelector" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Address'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="HardwareEvents" ScopeIdentifier="005c2e49-7759-4360-9680-be1d59bce46e" Text="[salary]" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rpachallenge.com" CVScreenId="26c4235b-7564-4a98-8365-a59c44026005" ContentHash="W3rDwvqG4UmTnLB6J4oaww" DesignTimeRectangle="623, 617, 378, 58" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='JpyNU' tag='INPUT' type='' class='ng-untouched ng-pristine ng-invalid' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="19210e59-ad0a-456d-8baf-aa9d4960e529" InformativeScreenshot="58552b62c2de05de57ef7304cf0cfd91.jpg" IsResponsive="True" Reference="pZZHjB7dAkWW_G8uGG1X7g/N9Ef721nKUq8Cmmog2BFMQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="26c4235b-7564-4a98-8365-a59c44026005" DesignTimeRectangle="623, 593, 61, 21" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Address' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Address' /&gt;" Guid="b7790bc5-1aab-4988-9eea-408fe0e84db1" SearchSteps="FuzzySelector" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Company Name'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_6" InteractionMode="HardwareEvents" ScopeIdentifier="005c2e49-7759-4360-9680-be1d59bce46e" Text="MegaCorp Inc." Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rpachallenge.com" CVScreenId="849d13d5-727a-47cd-94f8-d1826fbe840a" ContentHash="SnjKcKnrw0-8L8VMqQR9qQ" CvElementArea="1024, 294, 387, 51" CvType="InputBox" DesignTimeRectangle="1029, 286, 378, 58" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='MXuDs' tag='INPUT' type='' class='ng-untouched ng-pristine ng-invalid' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="289511bd-977d-406c-a9a8-8aa681c6b6ce" InformativeScreenshot="e943df429e60e49ecbd38dd8d3f97258.jpg" IsResponsive="True" Reference="pZZHjB7dAkWW_G8uGG1X7g/JRuL722mG0CBxAH5udkVsQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="849d13d5-727a-47cd-94f8-d1826fbe840a" DesignTimeRectangle="1029, 262, 124, 21" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Company Name' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Company Name' /&gt;" Guid="f849aa54-db64-426f-93e7-7f2bf33ab255" SearchSteps="FuzzySelector" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Role in Company'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_7" InteractionMode="HardwareEvents" ScopeIdentifier="005c2e49-7759-4360-9680-be1d59bce46e" Text="Senior Analyst" Version="V5">
+                <uix:NTypeInto.Target>
+                  <uix:TargetAnchorable BrowserURL="rpachallenge.com" CVScreenId="127f4c6e-1c12-4d0a-9efc-35f403c39875" ContentHash="0_r2eKtTUE284VipQcaTCA" CvElementArea="617, 516, 388, 49" CvType="InputBox" DesignTimeRectangle="623, 507, 378, 57" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl name='B6JMz' tag='INPUT' type='' class='ng-untouched ng-pristine ng-invalid' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="4555ecab-63b8-44b0-92d3-92c734ae22a9" InformativeScreenshot="80d73464ea3228b9c527dec220852d46.jpg" IsResponsive="True" Reference="pZZHjB7dAkWW_G8uGG1X7g/XuKrtAbJn0-PV0V5qhiG5w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="FuzzySelector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                    <uix:TargetAnchorable.Anchors>
+                      <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                        <uix:Target CVScreenId="127f4c6e-1c12-4d0a-9efc-35f403c39875" CvTextArea="621, 486, 131, 18" CvTextArgument="Role in Company" CvType="Text" DesignTimeRectangle="623, 483, 128, 21" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Role in Company' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Role in Company' /&gt;" Guid="5330e3d8-189e-41fe-a3da-89d205d1eecc" SearchSteps="FuzzySelector, CV" />
+                      </scg:List>
+                    </uix:TargetAnchorable.Anchors>
+                  </uix:TargetAnchorable>
+                </uix:NTypeInto.Target>
+                <uix:NTypeInto.VerifyOptions>
+                  <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                    <uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <InArgument x:TypeArguments="x:Boolean" />
+                    </uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      <InArgument x:TypeArguments="x:Double" />
+                    </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                  </uix:VerifyExecutionTypeIntoOptions>
+                </uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Submit'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="005c2e49-7759-4360-9680-be1d59bce46e" Version="V5">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="rpachallenge.com" CVScreenId="c781cea5-5bb2-4163-80f1-30b7be6b5a8e" ContentHash="IKYFlj38IEiwj9BLIUr51g" DesignTimeRectangle="609, 700, 145, 45" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='INPUT' type='submit' aaname='Submit' /&gt;" Guid="03acdda2-fbf6-4e55-baab-bae1d9503774" InformativeScreenshot="72fa9ff20bb9bf8b6b9fce74a76b5a37.jpg" Reference="pZZHjB7dAkWW_G8uGG1X7g/jnOnC0NSXUmJaw9frKQHHw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Delay_1" />
+            </Sequence>
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.OCREngine>
+          <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+            <ActivityFunc.Argument>
+              <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+            </ActivityFunc.Argument>
+          </ActivityFunc>
+        </uix:NApplicationCard.OCREngine>
+        <uix:NApplicationCard.TargetApp>
+          <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="aefc46192c00295e4739567a82677345.jpg" Selector="&lt;html app='chrome.exe' title='Rpa Challenge' /&gt;" Url="https://rpachallenge.com/" Version="V2">
+            <uix:TargetApp.Arguments>
+              <InArgument x:TypeArguments="x:String" />
+            </uix:TargetApp.Arguments>
+            <uix:TargetApp.WorkingDirectory>
+              <InArgument x:TypeArguments="x:String" />
+            </uix:TargetApp.WorkingDirectory>
+          </uix:TargetApp>
+        </uix:NApplicationCard.TargetApp>
+      </uix:NApplicationCard>
+      <Sequence DisplayName="QR code" sap:VirtualizedContainerService.HintSize="484.8,2945.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <Assign sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[qrText]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">["ID: " + empID.ToString + " - Name: " + empName]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome The QR Code Generator (TQRCG) Create F" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="451.2,2476.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" ScopeGuid="59111b8e-48d2-4b29-808c-ed09a30f4188" Version="V2">
+          <uix:NApplicationCard.Body>
+            <ActivityAction x:TypeArguments="x:Object">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,2274.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Plain Text'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="59111b8e-48d2-4b29-808c-ed09a30f4188" Version="V5">
+                  <uix:NClick.Target>
+                    <uix:TargetAnchorable BrowserURL="the-qrcode-generator.com" CVScreenId="e0725cab-d278-4edd-af4d-2003d23449d2" ContentHash="y4kFTWoaTUmC3V9UD_DtpA" DesignTimeRectangle="663, 426, 93, 84" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' aaname='                                                           Plain Text                         ' innertext='                                                                Plain Text                         ' /&gt;" Guid="8d88c984-3584-454d-8bb8-7d70d38fb4fc" InformativeScreenshot="47e30c91f30202f4948fc01fb7f044e6.jpg" Reference="pZZHjB7dAkWW_G8uGG1X7g/uuq3PaMBpUa7knGR_UUtRA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='The QR Code Generator (TQRCG): Create Free QR Codes' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None" />
+                  </uix:NClick.Target>
+                </uix:NClick>
+                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'INPUT input_url'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_8" InteractionMode="DebuggerApi" ScopeIdentifier="59111b8e-48d2-4b29-808c-ed09a30f4188" Text="[qrText]" Version="V5">
+                  <uix:NTypeInto.Target>
+                    <uix:TargetAnchorable BrowserURL="the-qrcode-generator.com" CVScreenId="b1c7bfed-237b-43b6-b8e5-5b590b9ec516" ContentHash="FWpJPlpl4kWVUqXK5jSs5g" DesignTimeRectangle="266, 653, 856, 157" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='TEXTAREA' type='' aaname='' /&gt;" Guid="b121c743-bb88-4f59-9aa9-75fcd8374e5f" InformativeScreenshot="dbec334f0548199382473698cf97ae34.jpg" Reference="pZZHjB7dAkWW_G8uGG1X7g/To3a7WIJ5kGUGoUmYBCJ1Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='The QR Code Generator (TQRCG): Create Free QR Codes' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="None" />
+                  </uix:NTypeInto.Target>
+                  <uix:NTypeInto.VerifyOptions>
+                    <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                      <uix:VerifyExecutionTypeIntoOptions.Retry>
+                        <InArgument x:TypeArguments="x:Boolean" />
+                      </uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        <InArgument x:TypeArguments="x:Double" />
+                      </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    </uix:VerifyExecutionTypeIntoOptions>
+                  </uix:NTypeInto.VerifyOptions>
+                </uix:NTypeInto>
+                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Download'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="59111b8e-48d2-4b29-808c-ed09a30f4188" Version="V5">
+                  <uix:NClick.Target>
+                    <uix:TargetAnchorable BrowserURL="the-qrcode-generator.com" CVScreenId="846919ab-2696-4ecb-bac0-868c8c8ec0b4" ContentHash="9QLNZt-9f0WIXe3Uv9ZgFg" DesignTimeRectangle="1452, 850, 61, 60" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='downloadBtn' tag='BUTTON' aaname='                                                         ' /&gt;" Guid="a16f03f5-d340-4074-a0f2-256cf2c8507a" InformativeScreenshot="0c943635725710f6ca4b8ee6eda34956.jpg" Reference="pZZHjB7dAkWW_G8uGG1X7g/vtBhsbIvpEGCi89co9Jp5A" ScopeSelectorArgument="&lt;html app='chrome.exe' title='The QR Code Generator (TQRCG): Create Free QR Codes' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None" />
+                  </uix:NClick.Target>
+                </uix:NClick>
+                <ui:UiElementExists Exists="{x:Null}" DisplayName="Element Exists 'Download QR Code'" sap:VirtualizedContainerService.HintSize="416,139.2" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+                  <ui:UiElementExists.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a0c85cfa-72ff-4613-9e98-74f4345faec6" InformativeScreenshot="da5e447e6450580515d8119912f4634f" Selector="&lt;webctrl parentid='downloadModal' tag='DIV' /&gt;" TimeoutMS="5000">
+                      <ui:Target.WaitForReady>
+                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                      </ui:Target.WaitForReady>
+                    </ui:Target>
+                  </ui:UiElementExists.Target>
+                </ui:UiElementExists>
+                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into 'Untitled 1'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_9" InteractionMode="DebuggerApi" ScopeIdentifier="59111b8e-48d2-4b29-808c-ed09a30f4188" Text="[qrText]" Version="V5">
+                  <uix:NTypeInto.Target>
+                    <uix:TargetAnchorable BrowserURL="the-qrcode-generator.com" CVScreenId="e0596c45-4dd2-4c68-8958-318099110e9c" ContentHash="ZXL7Vy8OakK4B7EIePCLfA" DesignTimeRectangle="606, 517, 688, 46" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='INPUT' type='text' aaname='' id='fileName' /&gt;" Guid="e9d2416a-e21a-44a6-8054-0dab7913da39" InformativeScreenshot="76c4a34f11465694358d274a5108324e.jpg" Reference="pZZHjB7dAkWW_G8uGG1X7g/FHW0GdSYCkWnRHNpuSq5fQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='The QR Code Generator (TQRCG): Create Free QR Codes' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="None" />
+                  </uix:NTypeInto.Target>
+                  <uix:NTypeInto.VerifyOptions>
+                    <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                      <uix:VerifyExecutionTypeIntoOptions.Retry>
+                        <InArgument x:TypeArguments="x:Boolean" />
+                      </uix:VerifyExecutionTypeIntoOptions.Retry>
+                      <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        <InArgument x:TypeArguments="x:Double" />
+                      </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    </uix:VerifyExecutionTypeIntoOptions>
+                  </uix:NTypeInto.VerifyOptions>
+                </uix:NTypeInto>
+                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Download'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,193.6" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="59111b8e-48d2-4b29-808c-ed09a30f4188" Version="V5">
+                  <uix:NClick.Target>
+                    <uix:TargetAnchorable BrowserURL="the-qrcode-generator.com" CVScreenId="e0596c45-4dd2-4c68-8958-318099110e9c" ContentHash="WyNP3mcd40GRXauLe93_LQ" DesignTimeRectangle="1149, 942, 145, 46" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Download' tag='BUTTON' innertext='Download' /&gt;" Guid="8b741fad-7f10-4e97-8634-7af51f30714e" InformativeScreenshot="74d095d89f657114b4d6cd8e8a6541b0.jpg" Reference="pZZHjB7dAkWW_G8uGG1X7g/igm3NwTzMkm01O63achz0Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='The QR Code Generator (TQRCG): Create Free QR Codes' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None" />
+                  </uix:NClick.Target>
+                </uix:NClick>
+                <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="Delay_3" />
+                <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[downloadFolder]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + "\Downloads"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="s:String[]">[files]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="s:String[]">[Directory.GetFiles(downloadFolder, "*.png")]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[latestFile]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[files.OrderByDescending(Function(f) New FileInfo(f).CreationTime).First]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_6">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[fileName]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[empID.ToString + "_" + empName.Replace(" ","") + ".png"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[in_Config(&quot;QRFolderPath&quot;).ToString() + fileName]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="416,183.2" sap2010:WorkflowViewState.IdRef="MoveFile_2" Path="[latestFile]" />
+              </Sequence>
+            </ActivityAction>
+          </uix:NApplicationCard.Body>
+          <uix:NApplicationCard.OCREngine>
+            <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+              <ActivityFunc.Argument>
+                <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+              </ActivityFunc.Argument>
+            </ActivityFunc>
+          </uix:NApplicationCard.OCREngine>
+          <uix:NApplicationCard.TargetApp>
+            <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" ContentHash="8p6A5FeM2UyhC1L1sknVbw" IconBase64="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" InformativeScreenshot="9ea5a811cf4699c48ef357b91455943c.jpg" Reference="pZZHjB7dAkWW_G8uGG1X7g/oiIm-duVSEKv8v8x0srmkw" Selector="&lt;html app='chrome.exe' title='The QR Code Generator (TQRCG): Create Free QR Codes' /&gt;" Url="https://www.the-qrcode-generator.com/" Version="V2">
+              <uix:TargetApp.Arguments>
+                <InArgument x:TypeArguments="x:String" />
+              </uix:TargetApp.Arguments>
+              <uix:TargetApp.WorkingDirectory>
+                <InArgument x:TypeArguments="x:String" />
+              </uix:TargetApp.WorkingDirectory>
+            </uix:TargetApp>
+          </uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard>
+        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{empID, empName, salary, qrPath}]" DataTable="[in_dt_Report]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="451.2,211.2" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+      </Sequence>
+    </Sequence>
+  </Sequence>
+</Activity>
